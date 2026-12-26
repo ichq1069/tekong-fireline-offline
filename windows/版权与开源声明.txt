@@ -6,7 +6,7 @@
 
 一、本产品版权
   名称：特控火线辅助工具—离线版
-  版本：v2.6.0
+  版本：v2.7.0
   作者：刘灿
   版权声明：© 2026 特控-刘灿。保留所有权利。
   本产品由开源程序为基础，作者使用AI辅助设计编译完成。
@@ -24,10 +24,20 @@
   5. Microsoft Edge WebView2 Runtime — Microsoft 许可条款
   6. pystray — LGPL-3.0 License（系统托盘图标）
   7. Python — PSF License
+  8. ONNX Runtime — MIT License（视频分析 ONNX 模型推理）
+  9. OpenCV（opencv-python）— Apache-2.0 License（视频解码、图像处理）
+  10. NumPy — BSD-3-Clause License（数值计算）
+  11. 视频分析默认模型 fire_smoke_yolo26n_640.onnx
+      来源：开源项目 Ilker-Findik/FireDetection v0.2.0（https://github.com/Ilker-Findik/FireDetection）
+      仓库许可：MIT License；该 Release 说明注明模型权重由 Ultralytics 训练完成，
+      相关权重遵循 AGPL-3.0 许可。模型文件按原样随本程序内置分发，仅用于火焰 /
+      烟雾辅助识别；用户可自行替换为其它 ONNX 模型。
 
 三、说明
   · 精简版 exe 不包含 openPlan3D 代码；「含3D户型」合并包含经构建的 openPlan3D
     运行时（openplan3d_runtime 文件夹，含 Node 运行时），其版权归 theLodgeStudio 所有。
   · 内置 3D 预览基于系统 WebView2 的 WebGL 能力在本地生成，不引入额外第三方库，
     其 3D 示意效果中的墙高、门窗高度与组件高度为自动默认 / 推断值。
-  · 本产品为离线绘图工具，不上传任何数据。
+  · 本产品为离线绘图与视频分析辅助工具，不上传任何数据。
+  · 视频分析模块的检测结果由 ONNX 模型自动推断，仅作辅助参考，可能存在漏检或误报，
+    不能替代现场判断与人工确认；模型权重的许可说明见上文第 11 项。

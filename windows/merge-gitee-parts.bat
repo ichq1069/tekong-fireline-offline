@@ -1,12 +1,28 @@
 @echo off
-setlocal
+setlocal EnableDelayedExpansion
 cd /d "%~dp0"
-echo 正在合并 3D 户型合并包分卷...
-copy /b "tekong-fireline-offline-win64-with-3d-v2.6.0.zip.001"+"tekong-fireline-offline-win64-with-3d-v2.6.0.zip.002" "tekong-fireline-offline-win64-with-3d-v2.6.0.zip" >nul
-if %errorlevel%==0 (
-  echo 合并完成：tekong-fireline-offline-win64-with-3d-v2.6.0.zip
-  echo 请解压该 zip，并保持 openplan3d_runtime 与 exe 在同一目录。
+set "ZIP=tekong-fireline-offline-win64-with-3d-v2.7.0.zip"
+set "EXE=tekong-fireline-offline-v2.7.0.exe"
+set "OK=0"
+if exist "%ZIP%.001" if exist "%ZIP%.002" if exist "%ZIP%.003" (
+  echo 正在合并 3D 户型合并包分卷...
+  copy /b "%ZIP%.001"+"%ZIP%.002"+"%ZIP%.003" "%ZIP%" >nul
+  if exist "%ZIP%" (echo 已生成："%ZIP%"  & set "OK=1")
 ) else (
-  echo 合并失败：请确认两个分卷 .001 / .002 与脚本位于同一目录。
+  if exist "%ZIP%.001" echo 未找到完整 3D 包分卷（需 .001 / .002 / .003 三个分卷），已跳过。
+)
+if exist "%EXE%.001" if exist "%EXE%.002" (
+  echo 正在合并单文件 exe 分卷...
+  copy /b "%EXE%.001"+"%EXE%.002" "%EXE%" >nul
+  if exist "%EXE%" (echo 已生成："%EXE%"  & set "OK=1")
+) else (
+  if exist "%EXE%.001" echo 未找到完整 exe 分卷（需 .001 / .002 两个分卷），已跳过。
+)
+if "!OK!"=="1" (
+  echo.
+  echo 合并完成。含 3D 户型包请解压后保持 openplan3d_runtime 与 exe 在同一目录；单文件 exe 可直接运行。
+) else (
+  echo.
+  echo 未找到可合并的分卷文件：请把 .001 / .002... 分卷与本脚本放在同一文件夹。
 )
 pause
