@@ -1,0 +1,32 @@
+特控火线辅助工具—离线版 · 版权与开源声明
+==================================================
+
+© 2026 刘灿
+本产品由开源程序为基础，作者刘灿使用AI辅助设计编译完成。
+
+一、本产品版权
+  名称：特控火线辅助工具—离线版
+  版本：v2.4.0
+  作者：刘灿
+  版权声明：© 2026 特控-刘灿。保留所有权利。
+  本产品由开源程序为基础，作者使用AI辅助设计编译完成。
+
+二、开源基础与致谢
+  1. openPlan3D（MIT License，Copyright (c) 2026 theLodgeStudio）
+     项目地址：https://github.com/laanlabs/openPlan3D
+     用途：门窗开洞（wall opening）与 2D/3D 户型设计思路参考；「3D户型」合并版
+     包含经本地或 GitHub Actions 构建的 openPlan3D 运行时并一同分发，
+     许可证全文见 licenses/openPlan3D-MIT.txt。该模块按 MIT 许可“按原样”提供，
+     不含任何明示或暗示担保。
+  2. PyWebView — BSD-3-Clause License
+  3. Pillow — MIT-CMU License
+  4. openpyxl — MIT License（火灾损失统计表 Word/Excel 导入导出）
+  5. Microsoft Edge WebView2 Runtime — Microsoft 许可条款
+  6. Python — PSF License
+
+三、说明
+  · 精简版 exe 不包含 openPlan3D 代码；「含3D户型」合并包含经构建的 openPlan3D
+    运行时（openplan3d_runtime 文件夹，含 Node 运行时），其版权归 theLodgeStudio 所有。
+  · 内置 3D 预览基于系统 WebView2 的 WebGL 能力在本地生成，不引入额外第三方库，
+    其 3D 示意效果中的墙高、门窗高度与组件高度为自动默认 / 推断值。
+  · 本产品为离线绘图工具，不上传任何数据。
