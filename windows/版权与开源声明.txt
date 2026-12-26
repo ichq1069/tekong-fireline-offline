@@ -6,7 +6,7 @@
 
 一、本产品版权
   名称：特控火线辅助工具—离线版
-  版本：v2.5.0
+  版本：v2.6.0
   作者：刘灿
   版权声明：© 2026 特控-刘灿。保留所有权利。
   本产品由开源程序为基础，作者使用AI辅助设计编译完成。
@@ -22,7 +22,8 @@
   3. Pillow — MIT-CMU License
   4. openpyxl — MIT License（火灾损失统计表 Word/Excel 导入导出）
   5. Microsoft Edge WebView2 Runtime — Microsoft 许可条款
-  6. Python — PSF License
+  6. pystray — LGPL-3.0 License（系统托盘图标）
+  7. Python — PSF License
 
 三、说明
   · 精简版 exe 不包含 openPlan3D 代码；「含3D户型」合并包含经构建的 openPlan3D
