@@ -1,12 +1,12 @@
-特控火线辅助工具—离线版 · 版权与开源声明
+特控火调勘查通 · 版权与开源声明
 ==================================================
 
 © 2026 刘灿
 本产品由开源程序为基础，作者刘灿使用AI辅助设计编译完成。
 
 一、本产品版权
-  名称：特控火线辅助工具—离线版
-  版本：v2.9.0
+  名称：特控火调勘查通
+  版本：v3.1.1
   作者：刘灿
   版权声明：© 2026 特控-刘灿。保留所有权利。
   本产品由开源程序为基础，作者使用AI辅助设计编译完成。
@@ -27,11 +27,20 @@
   8. ONNX Runtime — MIT License（视频分析 ONNX 模型推理）
   9. OpenCV（opencv-python）— Apache-2.0 License（视频解码、图像处理）
   10. NumPy — BSD-3-Clause License（数值计算）
-  11. 视频分析默认模型 fire_smoke_yolo26n_640.onnx
-      来源：开源项目 Ilker-Findik/FireDetection v0.2.0（https://github.com/Ilker-Findik/FireDetection）
-      仓库许可：MIT License；该 Release 说明注明模型权重由 Ultralytics 训练完成，
-      相关权重遵循 AGPL-3.0 许可。模型文件按原样随本程序内置分发，仅用于火焰 /
-      烟雾辅助识别；用户可自行替换为其它 ONNX 模型。
+  10a. RapidOCR（rapidocr_onnxruntime）— Apache-2.0 License（监控画面时间 OCR 识别）
+       依赖：pyclipper（MIT）、Shapely（BSD-3-Clause）、PyYAML（MIT）、six（MIT）、tqdm（MIT / MPL-2.0）
+  11. 视频分析模型（内置两款，程序优先使用大模型，找不到时回退轻量模型）
+      11a. fire_smoke_r3_e6_final_768_fp32.onnx（优先）
+           来源：Supakorn289/fire-smoke-detection-r3e6 v1.0.0-r3e6
+           （https://github.com/Supakorn289/fire-smoke-detection-r3e6）
+           该仓库未声明整体许可（README 注明 does not currently declare a
+           repository-wide source-code license），作者未授予再分发许可；权重由
+           Ultralytics YOLOv8 训练，遵循 AGPL-3.0。如需对外分发，请自行确认授权
+           或改用其它模型。
+      11b. fire_smoke_yolo26n_640.onnx（回退）
+           来源：Ilker-Findik/FireDetection v0.2.0（https://github.com/Ilker-Findik/FireDetection）
+           仓库许可：MIT License；权重由 Ultralytics 训练，遵循 AGPL-3.0。
+      模型文件按原样随本程序内置，仅用于火焰 / 烟雾辅助识别；用户可自行替换为其它 ONNX 模型。
 
 三、说明
   · 精简版 exe 不包含 openPlan3D 代码；「含3D户型」合并包含经构建的 openPlan3D
@@ -39,6 +48,10 @@
   · 内置 3D 预览基于系统 WebView2 的 WebGL 能力在本地生成，不引入额外第三方库，
     其 3D 示意效果中的墙高、门窗高度与组件高度为自动默认 / 推断值。
   · 询问笔录 / 勘验笔录模块（v2.9.0）参照消防救援机构笔录样例版式生成 Word（.docx）与 PDF（A4），仅提供格式与本地导出功能；笔录内容由用户填写并自行核对，签名、捺印与日期需打印后手写；软件不内置任何真实人员或单位信息，示例数据均为化名。
-  · 本产品为离线绘图、统计、笔录与视频分析辅助工具，不上传任何数据。
+  · v3.1.1：优化多角度同步对比显示与视频下方状态区、修复时间轴画廊压缩问题、项目视频行内直接重命名、新增分析报告预览弹窗。
+  · v3.1.0：视频分析支持 Word / PDF 分析报告导出、监控时间校对与 OCR 识别监控初始时间（北京时间 / 监控时间 / 秒数三时间）、项目视频重命名、播放页预览与分析按钮下移、告警截图点击查看、右侧生成记录图片网格 / 时间轴显示；询问 / 勘验笔录支持新窗口打开制作，问答输入自动匹配常问问题，修复问答区域笔录预览不固定。
+  · v3.0.1：时间线支持日期时间分段输入与选择器；笔录预览按 A4 分页并与导出 Word / PDF 的页眉页脚、开头模板保持一致；统计表提供 Excel 导入模板下载；视频分析支持导入/拖拽项目视频并保存到项目文件夹，分析结果亦保存到项目文件夹内。
+  · 程序数据库与局域网共享（v3.0.0）：项目保存在本机 SQLite 数据库（%LOCALAPPDATA%\FireSceneDraw\tekong_fire.db）；局域网共享默认关闭，开启后仅在所在局域网内通过 HTTP / UDP 共享所选项目；共享项目采用版本号乐观锁避免覆盖并记录改动日志。
+  · 本产品为离线绘图、统计、笔录与视频分析辅助工具，默认不联网、不上传云端。
   · 视频分析模块的检测结果由 ONNX 模型自动推断，仅作辅助参考，可能存在漏检或误报，
     不能替代现场判断与人工确认；模型权重的许可说明见上文第 11 项。

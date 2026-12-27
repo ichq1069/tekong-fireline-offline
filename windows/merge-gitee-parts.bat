@@ -1,22 +1,23 @@
 @echo off
+chcp 65001 >nul
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
-set "ZIP=tekong-fireline-offline-win64-with-3d-v2.9.0.zip"
-set "EXE=tekong-fireline-offline-v2.9.0.exe"
+set "ZIP=tekong-fireline-offline-win64-with-3d-v3.1.1.zip"
+set "EXE=tekong-fireline-offline-v3.1.1.exe"
 set "OK=0"
-if exist "%ZIP%.001" if exist "%ZIP%.002" if exist "%ZIP%.003" (
+if exist "%ZIP%.001" if exist "%ZIP%.002" if exist "%ZIP%.003" if exist "%ZIP%.004" (
   echo 正在合并 3D 户型合并包分卷...
-  copy /b "%ZIP%.001"+"%ZIP%.002"+"%ZIP%.003" "%ZIP%" >nul
+  copy /b "%ZIP%.001"+"%ZIP%.002"+"%ZIP%.003"+"%ZIP%.004" "%ZIP%" >nul
   if exist "%ZIP%" (echo 已生成："%ZIP%"  & set "OK=1")
 ) else (
-  if exist "%ZIP%.001" echo 未找到完整 3D 包分卷（需 .001 / .002 / .003 三个分卷），已跳过。
+  if exist "%ZIP%.001" echo 未找到完整 3D 包分卷（需 .001 / .002 / .003 / .004 四个分卷），已跳过。
 )
-if exist "%EXE%.001" if exist "%EXE%.002" (
+if exist "%EXE%.001" if exist "%EXE%.002" if exist "%EXE%.003" (
   echo 正在合并单文件 exe 分卷...
-  copy /b "%EXE%.001"+"%EXE%.002" "%EXE%" >nul
+  copy /b "%EXE%.001"+"%EXE%.002"+"%EXE%.003" "%EXE%" >nul
   if exist "%EXE%" (echo 已生成："%EXE%"  & set "OK=1")
 ) else (
-  if exist "%EXE%.001" echo 未找到完整 exe 分卷（需 .001 / .002 两个分卷），已跳过。
+  if exist "%EXE%.001" echo 未找到完整 exe 分卷（需 .001 / .002 / .003 三个分卷），已跳过。
 )
 if "!OK!"=="1" (
   echo.
