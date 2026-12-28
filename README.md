@@ -12,17 +12,17 @@
 
 | 文件 | 说明 | 位置 |
 | --- | --- | --- |
-| tekong-fireline-offline-v3.3.2.exe | Windows 10/11 标准版单文件（约 195.9 MB）：全功能，含视频分析（三款 ONNX 模型内置）、火灾素材库、插件框架与「3D复原」、项目/软件锁定、时间线、笔录、统计、内置 3D 预览与后台托盘 | GitHub Releases v3.3.2 附件；Gitee 发行版为 .001 – .003 三个分卷 + merge-gitee-parts.bat |
-| tekong-fireline-offline-win64-with-3d-v3.3.2.zip | 含 openPlan3D 3D 户型运行时（约 274.4 MB），解压后保持 openplan3d_runtime 与 exe 同目录 | GitHub Releases v3.3.2 附件；Gitee 发行版为 .001 – .004 四个分卷 + merge-gitee-parts.bat |
-| tekong-fireline-offline-win7-v3.3.2.exe | Win7 兼容版（约 14.9 MB）：Windows 7 SP1 / 10 / 11 64 位，需 .NET Framework 4.6.2+ 与 WebView2 Runtime 109；保留图绘、时间线、笔录、统计、素材库、锁定、局域网与内置 3D 预览；不含视频分析、3D复原、3D 户型与拖拽导入 | Release 附件；官网下载区也可直接下载 |
-| tekong-fireline-offline-uos-v3.3.2.zip | UOS / 龙芯兼容版离线包（约 1.4 MB）：统信 UOS V20 / 深度 / Debian 系 Linux 64 位（LoongArch64 / x86_64），需 Python 3.7+、GTK3、WebKit2GTK 4.0 或 4.1、PyGObject 与 Pillow；纯 Python 依赖内置；不含视频分析、3D复原、3D 户型与系统托盘 | Release 附件；官网下载区也可直接下载 |
+| tekong-fireline-offline-v3.3.2.exe | Windows 10/11 标准版单文件（约 205.4 MB）：全功能，含视频分析（三款 ONNX 模型内置）、火灾素材库、插件框架与「3D复原」、项目/软件锁定、时间线、笔录、统计、内置 3D 预览与后台托盘 | GitHub Releases v3.3.2 附件；Gitee 发行版为 .001 – .003 三个分卷 + merge-gitee-parts.bat |
+| tekong-fireline-offline-win64-with-3d-v3.3.2.zip | 含 openPlan3D 3D 户型运行时（约 287.8 MB），解压后保持 openplan3d_runtime 与 exe 同目录 | GitHub Releases v3.3.2 附件；Gitee 发行版为 .001 – .004 四个分卷 + merge-gitee-parts.bat |
+| tekong-fireline-offline-win7-v3.3.2.exe | Win7 兼容版（约 15.6 MB）：Windows 7 SP1 / 10 / 11 64 位，需 .NET Framework 4.6.2+ 与 WebView2 Runtime 109；保留图绘、时间线、笔录、统计、素材库、锁定、局域网与内置 3D 预览；不含视频分析、3D复原、3D 户型与拖拽导入 | Release 附件；官网下载区也可直接下载 |
+| tekong-fireline-offline-uos-v3.3.2.zip | UOS / 龙芯兼容版离线包（约 1.5 MB）：统信 UOS V20 / 深度 / Debian 系 Linux 64 位（LoongArch64 / x86_64），需 Python 3.7+、GTK3、WebKit2GTK 4.0 或 4.1、PyGObject 与 Pillow；纯 Python 依赖内置；不含视频分析、3D复原、3D 户型与系统托盘 | Release 附件；官网下载区也可直接下载 |
 | recon3d-core-1.0.0.tkplugin | 「3D建模还原」核心插件包（约 9 KB）：设置 → 插件管理导入安装后启用「3D复原」页 | Release 附件；本仓库 windows/plugins/recon3d-core-1.0.0.tkplugin |
 | tekong-fireline-offline-manual-v3.3.2.txt | 完整功能、快捷键与注意事项 | Release 附件；本仓库 windows/使用说明.txt |
 | tekong-fireline-offline-copyright-v3.3.2.txt | 版权声明、第三方开源许可与模型许可披露 | Release 附件；本仓库 windows/版权与开源声明.txt |
-| tekong-fireline-offline-src-v3.3.2.zip | 源码包（含 GitHub Actions 流水线、3 个内置模型与插件源码，约 76.2 MB） | Release 附件 |
+| tekong-fireline-offline-src-v3.3.2.zip | 源码包（含 GitHub Actions 流水线、3 个内置模型与插件源码，约 79.9 MB） | Release 附件 |
 | checksums.txt | 交付文件 SHA256 校验值 | 本仓库根目录 |
 
-> **Gitee 发行版分卷说明**：Gitee 单个发行版附件上限为 100 MB，因此标准版 exe 拆分为 3 个分卷（约 65.3 MB / 个），含 3D 户型合并包拆分为 4 个分卷（约 68.6 MB / 个）。请将所需文件的分卷与 merge-gitee-parts.bat 下载到同一文件夹，双击 bat 合并为完整文件后再使用（合并后 SHA256 见 checksums.txt）。Win7 兼容版、UOS 兼容版、文档、插件与源码包均为单文件，无需分卷。Gitee 空间配额有限，仅保留最新 v3.3.2；旧版本附件归档在 GitHub Releases。
+> **Gitee 发行版分卷说明**：Gitee 单个发行版附件上限为 100 MB，因此标准版 exe 拆分为 3 个分卷（约 68.5 MB / 个），含 3D 户型合并包拆分为 4 个分卷（约 71.9 MB / 个）。请将所需文件的分卷与 merge-gitee-parts.bat 下载到同一文件夹，双击 bat 合并为完整文件后再使用（合并后 SHA256 见 checksums.txt）。Win7 兼容版、UOS 兼容版、文档、插件与源码包均为单文件，无需分卷。Gitee 空间配额有限，仅保留最新 v3.3.2；旧版本附件归档在 GitHub Releases。
 
 **发行版页面**
 - GitHub Releases：https://github.com/ichq1069/tekong-fireline-offline/releases/tag/v3.3.2
@@ -42,8 +42,8 @@
 ### v3.3.2（2026-12-28）
 - 火灾时间线：单输入框输入数字自动分隔显示为「月-日 时:分:秒.毫秒」，新增事件默认日期取火灾当天（优先勘验接警 / 勘验时间，其次询问时间）。
 - 询问 / 勘验笔录：问答回车跳转（问→答→下一条问）与「文稿模式」（一行一问、一行一答，Enter 自动补前缀，软换行不算新问答）；添加问答后自动居中高亮。
-- 图绘：对象快捷操作新增「复制」按钮；组件放置一个后自动选中并回到选择模式；方位图组件预览尺寸修正（住宅小区等预览与放置一致）。
-- 视频分析 / 素材：单帧辅助检测、时序确认优化（高分直报 / 断轨续接 / 中心距匹配 / 同位置去重 / raw 模式剔除误报）、时间轴缩略图接口与相关稳定性改进。
+- 图绘：对象快捷操作新增「复制」按钮；选中单个可旋转对象时在选中框下方显示旋转按钮（拖动旋转，Shift 每 15° 吸附），右下角外侧显示复制按钮（避让拉伸手柄）；组件放置一个后自动选中并回到选择模式；方位图组件预览尺寸修正（住宅小区等预览与放置一致）。
+- 视频分析 / 素材：单帧辅助检测、时序确认优化（高分直报 / 断轨续接 / 中心距匹配 / 同位置去重 / raw 模式剔除误报）、时间轴缩略图接口与相关稳定性改进；记录图片新增「入报告」勾选（默认全选 / 全不选），报告预览与 Word / PDF 导出只写入所选截图并注明手动选择张数，告警记录与结果目录保留全部图片。
 - 新增 Win7 兼容版（Python 3.8 + pywebview 4.4.1，不含视频分析 / 3D复原 / 3D 户型）与 UOS / 龙芯兼容版（Linux GTK + WebKit2GTK 4.0/4.1，按系统自动选择 pywebview 4.3.2 / 4.4.1）。
 
 ### v3.3.1（2026-12-28）
@@ -57,7 +57,7 @@
 
 ## 验证与构建说明
 
-- 各交付文件校验值见 checksums.txt；v3.3.2 标准版 exe 已完成成品自检（版本、渲染、统计 / 时间线 / 笔录导出、视频模型推理与 OCR）。
+- 各交付文件校验值见 checksums.txt；v3.3.2 标准版 exe 已完成成品自检（版本、渲染、统计 / 时间线 / 笔录 / 视频分析报告 Word·PDF 导出、视频模型推理与 OCR）。
 - Win7 兼容版 exe / UOS 兼容版已通过本地自动化测试；Win7 与 UOS 尚未在对应真机上完成最终验收，详见各分支使用说明。
 
 ## 开源致谢与版权
