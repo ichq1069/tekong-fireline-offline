@@ -15,7 +15,7 @@
 | tekong-fireline-offline-v3.3.3.exe | Windows 10/11 标准版单文件（约 205.4 MB）：全功能，含视频分析（3 款默认 ONNX 模型内置：r3e6 768 / yolo26n 640 / YOLO11s 640）、火灾素材库、插件框架与「3D复原」、项目/软件锁定、时间线、笔录、统计、内置 3D 预览与后台托盘；可选 YOLOv8m 640/960/1280 模型不随精简 exe 内置 | GitHub Releases v3.3.3 附件；Gitee 发行版为 .001 – .003 三个分卷 + merge-gitee-parts.bat |
 | tekong-fireline-offline-win64-with-3d-v3.3.3.zip | 含 openPlan3D 3D 户型运行时（约 287.8 MB），解压后保持 openplan3d_runtime 与 exe 同目录 | GitHub Releases v3.3.3 附件；Gitee 发行版为 .001 – .004 四个分卷 + merge-gitee-parts.bat |
 | tekong-fireline-offline-win7-v3.3.3.exe | Win7 兼容版（约 15.6 MB）：Windows 7 SP1 / 10 / 11 64 位，需 .NET Framework 4.6.2+ 与 WebView2 Runtime 109；保留图绘、时间线、笔录、统计、素材库、锁定、局域网与内置 3D 预览；不含视频分析、3D复原、3D 户型与拖拽导入（v3.3.3 为版本号与文档同步） | Release 附件；官网下载区也可直接下载 |
-| tekong-fireline-offline-uos-v3.3.3.zip | UOS / 龙芯兼容版离线包（约 1.5 MB）：统信 UOS V20 / 深度 / Debian 系 Linux 64 位（LoongArch64 / x86_64），需 Python 3.7+、GTK3、WebKit2GTK 4.0 或 4.1、PyGObject 与 Pillow；纯 Python 依赖内置；不含视频分析、3D复原、3D 户型与系统托盘（v3.3.3 为版本号与文档同步） | Release 附件；官网下载区也可直接下载 |
+| tekong-fireline-offline-uos-v3.3.3.zip | UOS / 龙芯兼容版离线包（约 1.5 MB）：统信 UOS V20 / 银河麒麟 V10 SP1 2203 / 深度 / Debian 系 Linux 64 位（LoongArch64 / x86_64），需 Python 3.7+、GTK3、WebKit2GTK 4.0 或 4.1、PyGObject 与 Pillow；纯 Python 依赖内置；不含视频分析、3D复原、3D 户型与系统托盘；v3.3.3 修复 GTK / WebKit 兼容问题，已在银河麒麟 V10 SP1 2203（龙芯 3A5000）真机验证 | Release 附件；官网下载区也可直接下载 |
 | recon3d-core-1.0.0.tkplugin | 「3D建模还原」核心插件包（约 9 KB）：设置 → 插件管理导入安装后启用「3D复原」页 | Release 附件；本仓库 windows/plugins/recon3d-core-1.0.0.tkplugin |
 | tekong-fireline-offline-manual-v3.3.3.txt | 完整功能、快捷键与注意事项 | Release 附件；本仓库 windows/使用说明.txt |
 | tekong-fireline-offline-copyright-v3.3.3.txt | 版权声明、第三方开源许可与模型许可披露 | Release 附件；本仓库 windows/版权与开源声明.txt |
@@ -33,7 +33,7 @@
 
 1. Windows 10 / 11 64 位下载标准版 exe 直接双击运行；需要「3D户型」时下载含 3D 户型合并包并解压，保持 openplan3d_runtime 与 exe 同目录。
 2. Windows 7 使用 Win7 兼容版，需先安装 .NET Framework 4.6.2+（推荐 4.8）与 Microsoft Edge WebView2 Runtime 109。
-3. UOS / 龙芯电脑解压 UOS 离线包，在终端执行 `bash diagnose_uos.sh` 检查环境，再执行 `bash start_uos.sh` 启动；系统需 GTK3、WebKit2GTK 4.0 或 4.1、PyGObject 与 Pillow。
+3. UOS / 龙芯电脑解压 UOS 离线包（统信 UOS / 银河麒麟 V10 SP1 / 深度 / Debian 系），在终端执行 `bash diagnose_uos.sh` 检查环境，再执行 `bash start_uos.sh` 启动；系统需 GTK3、WebKit2GTK 4.0 或 4.1、PyGObject 与 Pillow。
 4. 使用 3D 建模还原插件时，在「设置 → 插件管理」导入 recon3d-core-1.0.0.tkplugin 并安装；GPU 重建运行时包（.tkdep）另行分发。
 5. 首次运行若提示“未知发布者”，选择“更多信息 → 仍要运行”；详细操作见 windows/使用说明.txt。
 
@@ -45,7 +45,8 @@
 - 重点区域分型：运动变化（帧差，不调用模型）、小烟雾（区域裁剪放大后调用火烟模型，置信度用「小烟雾区置信度」，默认 0.15）、人员进出（按人员框中心判定，同一段视频内同轨迹只报一次进入 / 离开并支持断轨续接去重，不做跨视频身份识别）；人员 / 车辆轨迹断轨续接去重（objTrackMissSec=1.5 秒默认）。
 - 场景预设与参数：「一键场景（推荐）」提供室内屏幕翻拍、室外灯光/阳光、画质极差/抖动三档，自动填好时序确认、采样帧率与确认窗口；高级参数默认折叠。
 - 交互修复：点击告警记录、缩略图或记录图片自动把视频帧定位到对应告警位置并打开大图；大图支持 0.25×–8× 放大 / 缩小、适应、滚轮、双击与拖动平移；支持从告警帧前 3 秒回放到该帧并暂停；修复截图按钮在部分画面无响应（Canvas 异常捕获与后端抽帧兜底）；拖动进度条时优先本地预览视频精确跳转并重绘，修复画面与进度延迟 / 不一致；修复画面缩放 / 平移越界，画布最小缩放限制为适应窗口。
-- Win7 / UOS 兼容版同步为 v3.3.3（仅版本号与文档同步；Win7 / UOS 仍不含视频分析、3D复原、3D 户型）；安卓版保持 v1.4.1。
+- Win7 / UOS 兼容版同步为 v3.3.3（Win7 为版本号与文档同步；UOS 修复 GTK / WebKit 兼容问题；二者均仍不含视频分析、3D复原、3D 户型）；安卓版保持 v1.4.1。
+- UOS / 龙芯兼容版兼容修复：移除 GTK set_opacity 调用；改用本地文件路径加载页面；以闭包替代 CSP 受限的 new Function；start_uos.sh / diagnose_uos.sh / install_uos.sh 去除 heredoc 并加固依赖检测与 pywebview 自检；已在银河麒麟 V10 SP1 2203（龙芯 3A5000）真机验证。
 - 测试说明：本版本视频分析模拟测试所用第三方平台视频仅用于本地临时测试，不随安装包 / 源码包分发，非商用，请于 24 小时内删除。
 
 ### v3.3.2（2026-12-28）
@@ -54,7 +55,7 @@
 ## 验证与构建说明
 
 - 各交付文件校验值见 checksums.txt；v3.3.3 标准版 exe 已完成成品自检（版本、渲染、统计 / 时间线 / 笔录 / 视频分析报告 Word·PDF 导出、视频模型推理与 OCR）；新增交互修复的自测 12/12 通过。
-- Win7 兼容版 exe / UOS 兼容版已通过本地自动化测试；Win7 与 UOS 尚未在对应真机上完成最终验收，详见各分支使用说明。
+- Win7 兼容版 exe / UOS 兼容版已通过本地自动化测试；Win7 尚未在真机上完成最终验收；UOS 兼容版已在银河麒麟 V10 SP1 2203（龙芯 3A5000）真机验证，详见各分支使用说明。
 
 ## 开源致谢与版权
 
