@@ -7,7 +7,7 @@
 一、本产品版权
   名称：特控火调勘查通
   英文名：Teko Fire‑Investigation Scene‑Examination Tool（TF‑SET）
-  版本：v3.3.3‑RELEASE
+  版本：v3.3.4‑RELEASE
   作者：刘灿
   版权声明：© 2026 Teko（特控）版权所有  作者：刘灿
   本产品由开源程序为基础，作者使用AI辅助设计编译完成。
@@ -27,6 +27,8 @@
   7. Python — PSF License
   8. ONNX Runtime — MIT License（视频分析 ONNX 模型推理）
   9. OpenCV（opencv-python）— Apache-2.0 License（视频解码、图像处理）
+  9a. PyAV — BSD-3-Clause License（视频音轨解码；许可证全文见 licenses/PyAV-BSD-3-Clause.txt）
+      PyAV 内置 FFmpeg 解码库 — LGPL-2.1+ / GPL 许可（视频与音频解码）
   10. NumPy — BSD-3-Clause License（数值计算）
   10a. RapidOCR（rapidocr_onnxruntime）— Apache-2.0 License（监控画面时间 OCR 识别）
        依赖：pyclipper（MIT）、Shapely（BSD-3-Clause）、PyYAML（MIT）、six（MIT）、tqdm（MIT / MPL-2.0）
@@ -40,8 +42,10 @@
            Ultralytics YOLOv8 训练，遵循 AGPL-3.0。如需对外分发，请自行确认授权
            或改用其它模型。
       11b. fire_smoke_yolo26n_640.onnx（回退）
-           来源：Ilker-Findik/FireDetection v0.2.0（https://github.com/Ilker-Findik/FireDetection）
-           仓库许可：MIT License；权重由 Ultralytics 训练，遵循 AGPL-3.0。
+           来源：本机蒸馏的 YOLO26n 学生模型（YOLO26n COCO 基座 + r3e6 伪标签蒸馏，
+           训练数据 6,585 张火焰/烟雾图 + 4 段实测视频帧）
+           权重由 Ultralytics 训练，遵循 AGPL-3.0；因蒸馏自 r3e6（未声明许可），
+           对外分发前请自行确认授权状态。
       11c. person_vehicle_yolo11s_640.onnx（人员 / 车辆目标检测）
            来源：Ultralytics YOLO11s COCO 预训练权重（经导出为 ONNX 格式）
            （https://github.com/ultralytics/ultralytics）
@@ -59,6 +63,7 @@
   · 内置 3D 预览基于系统 WebView2 的 WebGL 能力在本地生成，不引入额外第三方库，
     其 3D 示意效果中的墙高、门窗高度与组件高度为自动默认 / 推断值。
   · 询问笔录 / 勘验笔录模块（v2.9.0）参照消防救援机构笔录样例版式生成 Word（.docx）与 PDF（A4），仅提供格式与本地导出功能；笔录内容由用户填写并自行核对，签名、捺印与日期需打印后手写；软件不内置任何真实人员或单位信息，示例数据均为化名。
+  · v3.3.4：视频分析新增声音分析（波形 / 响度 / 峰值 / 导出 WAV、前后 2 秒音画同步或只听声音试听）与画面亮度 / 灯光波动异常辅助（亮度突变、灯光闪烁、全黑遮挡、强光过曝）；生成记录图片新增按告警 / 按检出 / 告警+检出标签开关；视频分析界面折叠优化。
   · v3.3.3：视频分析火焰 / 烟雾与人员 / 车辆模型分离且可分别选择、按需加载；告警记录 / CSV / 报告双时间口径（首次检出时间与告警确认时间）；重点区域分型（运动变化 / 小烟雾裁剪放大推理 / 人员进出同视频轨迹去重）；人员车辆断轨续接（objTrackMissSec）；一键场景预设与高级参数折叠；点击告警记录 / 记录图片跳转视频帧、大图缩放与前 3 秒回放、进度条画面同步、截图按钮修复。
   · v3.3.2：火灾时间线输入自动分隔显示并默认取火灾当天日期；询问笔录问答支持回车跳转与文稿模式（一行一问、一行一答）；对象快捷操作栏新增复制按钮，组件放置后自动选中并回到选择模式。
   · v3.3.1：火灾时间线改为单输入框固定数字（月日时分秒毫秒 8–13 位，自动补零并显示单位换算）；询问笔录添加问答后自动居中滚动；方位图组件预览尺寸与实际放置一致。
