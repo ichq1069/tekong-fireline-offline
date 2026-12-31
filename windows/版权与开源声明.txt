@@ -7,7 +7,7 @@
 一、本产品版权
   名称：特控火调勘查通
   英文名：Teko Fire‑Investigation Scene‑Examination Tool（TF‑SET）
-  版本：v3.3.6‑RELEASE
+  版本：v3.3.7‑RELEASE
   作者：刘灿
   版权声明：© 2026 Teko（特控）版权所有  作者：刘灿
   本产品由开源程序为基础，作者使用AI辅助设计编译完成。
@@ -33,6 +33,12 @@
   10a. RapidOCR（rapidocr_onnxruntime）— Apache-2.0 License（监控画面时间 OCR 识别）
        依赖：pyclipper（MIT）、Shapely（BSD-3-Clause）、PyYAML（MIT）、six（MIT）、tqdm（MIT / MPL-2.0）
   10b. cryptography — Apache-2.0 / BSD-3-Clause License（插件离线包 Ed25519 验签；许可证全文见 licenses/cryptography-LICENSE、cryptography-LICENSE.APACHE、cryptography-LICENSE.BSD）
+  10c. ytlabel v4.0 — MIT License（内嵌「样本标注」图像 / 视频标注工具，宇图瑞视）
+       项目地址：https://github.com/yuturuishi/ytlabel
+       用途：「样本标注」页图片 / 视频抽帧标注、AI 自动标注（自配 API）、YOLO 数据集导出；
+       仅在本机 127.0.0.1 提供本地服务，不上传网络。许可证全文见 ytlabel/LICENSE。
+       运行依赖：Flask（BSD-3-Clause）、Flask-CORS（MIT）、Flask-SocketIO / python-socketio / python-engineio（MIT）、
+       simple-websocket（MIT）、openai（Apache-2.0）、httpx / httpcore / h11（BSD-3-Clause）、pydantic（MIT）等。
   11. 视频分析模型（内置三款，程序优先使用大模型，找不到时回退轻量模型）
       11a. fire_smoke_r3_e6_final_768_fp32.onnx（优先）
            来源：Supakorn289/fire-smoke-detection-r3e6 v1.0.0-r3e6
@@ -63,6 +69,7 @@
   · 内置 3D 预览基于系统 WebView2 的 WebGL 能力在本地生成，不引入额外第三方库，
     其 3D 示意效果中的墙高、门窗高度与组件高度为自动默认 / 推断值。
   · 询问笔录 / 勘验笔录模块（v2.9.0）参照消防救援机构笔录样例版式生成 Word（.docx）与 PDF（A4），仅提供格式与本地导出功能；笔录内容由用户填写并自行核对，签名、捺印与日期需打印后手写；软件不内置任何真实人员或单位信息，示例数据均为化名。
+  · v3.3.7：新增「样本标注」页（内嵌 ytlabel v4.0，MIT License；图片 / 视频标注、AI 自动标注、YOLO 数据集导出；样本标注仅标准版提供）。
   · v3.3.6：3D 复原接入 Brush 3DGS 照片级重建与 WebGL2 3DGS 查看器；重建运行时 1.1.0（含 Brush 3DGS 渲染器，Apache-2.0 / MIT 许可）、核心插件 1.0.2。
   · v3.3.5：手机视频同步到项目视频（电脑端打开 / 导入 / 保存含 appMeta.mobile.videos 的项目时，自动把手机视频去重写入项目 videos 目录，供视频分析与声音分析）；配套安卓版 v1.5.0 现场视频。
   · v3.3.4：视频分析新增声音分析（波形 / 响度 / 峰值 / 导出 WAV、前后 2 秒音画同步或只听声音试听）与画面亮度 / 灯光波动异常辅助（亮度突变、灯光闪烁、全黑遮挡、强光过曝）；生成记录图片新增按告警 / 按检出 / 告警+检出标签开关；视频分析界面折叠优化。

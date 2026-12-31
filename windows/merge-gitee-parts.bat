@@ -2,8 +2,8 @@
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
-set "ZIP=tekong-fireline-offline-win64-with-3d-v3.3.6.zip"
-set "EXE=tekong-fireline-offline-v3.3.6.exe"
+set "ZIP=tekong-fireline-offline-win64-with-3d-v3.3.7.zip"
+set "EXE=tekong-fireline-offline-v3.3.7.exe"
 set "OK=0"
 if exist "%ZIP%.001" if exist "%ZIP%.002" if exist "%ZIP%.003" if exist "%ZIP%.004" (
   echo 正在合并 3D 户型合并包分卷...
