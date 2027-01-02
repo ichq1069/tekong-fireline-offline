@@ -7,7 +7,7 @@
 一、本产品版权
   名称：特控火调勘查通
   英文名：Teko Fire‑Investigation Scene‑Examination Tool（TF‑SET）
-  版本：v3.3.8‑RELEASE
+  版本：v3.3.9‑RELEASE
   作者：刘灿
   版权声明：© 2026 Teko（特控）版权所有  作者：刘灿
   本产品由开源程序为基础，作者使用AI辅助设计编译完成。
@@ -39,20 +39,29 @@
        仅在本机 127.0.0.1 提供本地服务，不上传网络。许可证全文见 ytlabel/LICENSE。
        运行依赖：Flask（BSD-3-Clause）、Flask-CORS（MIT）、Flask-SocketIO / python-socketio / python-engineio（MIT）、
        simple-websocket（MIT）、openai（Apache-2.0）、httpx / httpcore / h11（BSD-3-Clause）、pydantic（MIT）等。
-  11. 视频分析模型（内置三款，程序优先使用大模型，找不到时回退轻量模型）
-      11a. fire_smoke_r3_e6_final_768_fp32.onnx（优先）
+  11. 视频分析模型（内置四款，程序优先使用自训 YOLO26n 端到端模型，找不到时依次回退 r3e6 与旧 yolo26n）
+      11a. fire_smoke_yolo26n_ytstudio_640.onnx（优先，v3.3.9 自训）
+           来源：本项目使用开源 ytstudio 方案训练的 YOLO26n 模型（输入 640×640，端到端 NMS-free
+           输出 (1,300,6)：x1, y1, x2, y2, score, cls；元数据 names 0=fire 1=smoke）。
+           训练数据：原火焰/烟雾检测数据集 + D-Fire（CC BY 4.0；Pedro Vinícius Almeida Borges de
+           Venâncio, Adriano Chaves Lisboa, Adriano Vilela Barbosa, "An automatic fire detection
+           system based on deep convolutional neural networks for low-power, resource-constrained
+           devices", Neural Computing and Applications, 2022；https://github.com/gaiasd/DFireDataset）
+           + Pyro-SDIS（Apache-2.0；Pyronear 协会；https://huggingface.co/datasets/pyronear/pyro-sdis）。
+           权重由 Ultralytics YOLO26 训练，遵循 AGPL-3.0，许可证全文见 licenses/AGPL-3.0.txt。
+      11b. fire_smoke_r3_e6_final_768_fp32.onnx（回退 1）
            来源：Supakorn289/fire-smoke-detection-r3e6 v1.0.0-r3e6
            （https://github.com/Supakorn289/fire-smoke-detection-r3e6）
            该仓库未声明整体许可（README 注明 does not currently declare a
            repository-wide source-code license），作者未授予再分发许可；权重由
            Ultralytics YOLOv8 训练，遵循 AGPL-3.0。如需对外分发，请自行确认授权
            或改用其它模型。
-      11b. fire_smoke_yolo26n_640.onnx（回退）
+      11c. fire_smoke_yolo26n_640.onnx（回退 2）
            来源：本机蒸馏的 YOLO26n 学生模型（YOLO26n COCO 基座 + r3e6 伪标签蒸馏，
            训练数据 6,585 张火焰/烟雾图 + 4 段实测视频帧）
            权重由 Ultralytics 训练，遵循 AGPL-3.0；因蒸馏自 r3e6（未声明许可），
            对外分发前请自行确认授权状态。
-      11c. person_vehicle_yolo11s_640.onnx（人员 / 车辆目标检测）
+      11d. person_vehicle_yolo11s_640.onnx（人员 / 车辆目标检测）
            来源：Ultralytics YOLO11s COCO 预训练权重（经导出为 ONNX 格式）
            （https://github.com/ultralytics/ultralytics）
            许可证：AGPL-3.0（https://www.gnu.org/licenses/agpl-3.0.html），
@@ -69,6 +78,7 @@
   · 内置 3D 预览基于系统 WebView2 的 WebGL 能力在本地生成，不引入额外第三方库，
     其 3D 示意效果中的墙高、门窗高度与组件高度为自动默认 / 推断值。
   · 询问笔录 / 勘验笔录模块（v2.9.0）参照消防救援机构笔录样例版式生成 Word（.docx）与 PDF（A4），仅提供格式与本地导出功能；笔录内容由用户填写并自行核对，签名、捺印与日期需打印后手写；软件不内置任何真实人员或单位信息，示例数据均为化名。
+  · v3.3.9：视频分析火焰 / 烟雾默认模型升级为自训 YOLO26n（fire_smoke_yolo26n_ytstudio_640.onnx，端到端 NMS-free，训练数据含 D-Fire CC BY 4.0 与 Pyro-SDIS Apache-2.0）；样本标注 AI 配置新增第三方服务商预设（MiniMax / 通义千问 / 智谱 / 硅基流动 / OpenAI / LM Studio / Ollama / vLLM）。
   · v3.3.8：3D 复原新增「视频文件…」输入（直接选 MP4 / MOV / MKV / AVI / WebM 自动抽帧并剔除模糊帧）；修复图片集输入在特征匹配阶段的未定义变量错误；核心插件 1.0.3、重建运行时 1.2.0。
   · v3.3.7：新增「样本标注」页（内嵌 ytlabel v4.0，MIT License；图片 / 视频标注、AI 自动标注、YOLO 数据集导出；样本标注仅标准版提供）。
   · v3.3.6：3D 复原接入 Brush 3DGS 照片级重建与 WebGL2 3DGS 查看器；重建运行时 1.1.0（含 Brush 3DGS 渲染器，Apache-2.0 / MIT 许可）、核心插件 1.0.2。

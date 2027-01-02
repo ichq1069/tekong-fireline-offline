@@ -1,7 +1,15 @@
-特控火调勘查通  Version: v3.3.8‑RELEASE
+特控火调勘查通  Version: v3.3.9‑RELEASE
 ====================================================
 © 2026 Teko（特控）版权所有  作者：刘灿
 本产品由开源程序为基础，作者刘灿使用AI辅助设计编译完成。
+
+v3.3.9 更新摘要
+  · 视频分析火焰 / 烟雾默认模型升级为 ytstudio 自训 YOLO26n（video_models\fire_smoke_yolo26n_ytstudio_640.onnx，640，
+    端到端 NMS-free 输出 (1,300,6)：x1,y1,x2,y2,score,cls）：合并原数据集 + D-Fire + Pyro-SDIS 训练（train 59,972 张），
+    原验证集 mAP50 0.325 / mAP50-95 0.159，新增域测试集（D-Fire test + Pyro val）mAP50 0.698 / mAP50-95 0.382；
+    旧 r3e6 768 与旧 yolo26n 640 保留为回退；引擎支持端到端输出解析。
+  · 样本标注 AI 配置新增「服务商预设」：MiniMax（api.minimaxi.com，MiniMax-VL-01）、通义千问、智谱、硅基流动、
+    OpenAI、LM Studio、Ollama、vLLM，一键填入 API 地址与模型名，仍兼容任意 OpenAI 兼容接口。
 
 v3.3.8 更新摘要
   · 3D 复原新增「视频文件…」输入：直接选择 MP4 / MOV / MKV / AVI / WebM 视频，按档位自动抽帧并剔除模糊帧后重建；
@@ -300,8 +308,10 @@ v3.3.4 更新摘要
 
 四、视频分析模块（v2.7.0 新增，v3.1.0 增强）
   · 入口：顶部模块栏「视频分析」，或火灾项目首页「视频分析」按钮。
-  · 检测引擎（v3.3.3 多管线分离）：火焰 / 烟雾专用模型默认 video_models\fire_smoke_r3_e6_final_768_fp32.onnx
-    （找不到时回退 video_models\fire_smoke_yolo26n_640.onnx）；人员 / 车辆独立模型默认
+  · 检测引擎（v3.3.3 多管线分离，v3.3.9 模型升级）：火焰 / 烟雾专用模型默认
+    video_models\fire_smoke_yolo26n_ytstudio_640.onnx（v3.3.9 新增，自训 YOLO26n，640，端到端 NMS-free 输出
+    (1,300,6)：x1,y1,x2,y2,score,cls），找不到时依次回退 video_models\fire_smoke_r3_e6_final_768_fp32.onnx、
+    video_models\fire_smoke_yolo26n_640.onnx；人员 / 车辆独立模型默认
     video_models\person_vehicle_yolo11s_640.onnx。两类模型在「模型」区分别选择、按需加载：只勾选人员 / 车辆时
     不加载火烟模型，只勾选火焰 / 烟雾时不加载目标模型；使用 ONNX Runtime CPU 推理 + OpenCV 解码，完全离线运行。
   · 双时间口径（v3.3.3）：告警记录、events.csv、report.json 与 Word / PDF 报告同时给出「首次检出时间」
@@ -368,10 +378,12 @@ v3.3.4 更新摘要
   · 更换模型（v3.3.3）：火焰 / 烟雾模型与人员 / 车辆目标模型分别在「模型」区点击「选择模型…」或「选择目标模型…」，
     也可把其它 ONNX 模型放到 exe 同目录 video_models\；可选 fire_smoke_yolov8m_640 / 960 / 1280 三档双类模型
     （元数据 0=Fire 1=Smoke，约 99 MB，输入越大越利于远距离小目标但 CPU 更慢，不随精简 exe 内置）。
-    火烟模型输入 1×3×S×S（RGB 0~1、letterbox 114 灰边），输出 1×(4+类别数)×N（cx, cy, w, h, 各类别概率）。
-  · 模型来源与许可：火烟默认 r3e6（Supakorn289/fire-smoke-detection-r3e6，仓库未声明整体许可）与回退
-    yolo26n（Ilker-Findik/FireDetection v0.2.0，仓库 MIT）；人员 / 车辆 YOLO11s COCO 权重；权重均由 Ultralytics
-    训练，遵循 AGPL-3.0；fire-smoke YOLOv8m 为用户提供权重导出。检测结果为辅助参考，不能替代现场判断与人工确认。
+    火烟模型输入 1×3×S×S（RGB 0~1、letterbox 114 灰边），输出 1×(4+类别数)×N（cx, cy, w, h, 各类别概率）；
+    也支持 YOLO26 端到端 NMS-free 输出 1×300×6（x1, y1, x2, y2, score, cls，元数据 end2end=True）。
+  · 模型来源与许可：火烟默认模型为 v3.3.9 自训 YOLO26n（ytstudio 方案，训练数据：原数据集 + D-Fire（CC BY 4.0，
+    Venâncio 等 2022）+ Pyro-SDIS（Apache-2.0，Pyronear））；回退 r3e6（Supakorn289/fire-smoke-detection-r3e6，
+    仓库未声明整体许可）与旧 yolo26n（Ilker-Findik/FireDetection v0.2.0，仓库 MIT）；人员 / 车辆 YOLO11s COCO 权重；
+    权重均由 Ultralytics 训练，遵循 AGPL-3.0；fire-smoke YOLOv8m 为用户提供权重导出。检测结果为辅助参考，不能替代现场判断与人工确认。
 
 五、火灾时间线与方位图（v2.8.0 新增）
   · 入口：进入火灾项目后，顶部标签为「平面图」「方位图」「时间线」「视频分析」
@@ -546,8 +558,10 @@ v3.3.4 更新摘要
   RapidOCR / rapidocr_onnxruntime（Apache-2.0，监控时间 OCR 识别）、PyClipper（MIT）、
   Shapely（BSD-3-Clause）、PyYAML（MIT）、six（MIT）、tqdm（MPL-2.0 / MIT）、
   Microsoft Edge WebView2、Python（PSF）。
-  视频分析火烟默认模型 fire_smoke_r3_e6_final_768_fp32.onnx 取自 Supakorn289/fire-smoke-detection-r3e6
-  （仓库未声明整体许可，权重由 Ultralytics 训练，遵循 AGPL-3.0）；回退模型 fire_smoke_yolo26n_640.onnx 取自
-  Ilker-Findik/FireDetection v0.2.0（仓库 MIT 许可）；人员 / 车辆模型 person_vehicle_yolo11s_640.onnx 为
-  Ultralytics YOLO11s COCO 权重（AGPL-3.0）；用户可自行更换模型，详见 版权与开源声明.txt。
+  视频分析火烟默认模型 fire_smoke_yolo26n_ytstudio_640.onnx 为本项目使用开源 ytstudio 方案自训的 YOLO26n
+  （训练数据含 D-Fire，CC BY 4.0，Venâncio 等 2022；Pyro-SDIS，Apache-2.0，Pyronear；权重由 Ultralytics 训练，
+  遵循 AGPL-3.0）；回退模型 fire_smoke_r3_e6_final_768_fp32.onnx 取自 Supakorn289/fire-smoke-detection-r3e6
+  （仓库未声明整体许可）；旧回退模型 fire_smoke_yolo26n_640.onnx 取自 Ilker-Findik/FireDetection v0.2.0
+  （仓库 MIT 许可）；人员 / 车辆模型 person_vehicle_yolo11s_640.onnx 为 Ultralytics YOLO11s COCO 权重（AGPL-3.0）；
+  用户可自行更换模型，详见 版权与开源声明.txt。
   详见 版权与开源声明.txt 与 licenses/ 目录（含 AGPL-3.0.txt 等许可证全文）。
